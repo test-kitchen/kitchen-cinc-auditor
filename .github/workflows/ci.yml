@@ -11,48 +11,13 @@ permissions:
   contents: read
 
 jobs:
-  yamllint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actionshub/yamllint@main
-
-  markdown-lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: DavidAnson/markdownlint-cli2-action@v24
-        with:
-          globs: |
-            **/*.md
-            !**/CHANGELOG*.md
-
-  ruby:
-    name: Ruby 4.0 checks
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "4.0"
-          bundler-cache: true
-
-      - name: Set up Cookstyle annotations
-        uses: r7kamura/rubocop-problem-matchers-action@v1
-
-      - name: Check Ruby style
-        run: bundle exec cookstyle --chefstyle
-
-      - name: Run unit tests
-        run: bundle exec rake test
+  lint-unit:
+    uses: test-kitchen/.github/.github/workflows/lint-unit.yml@main
 
   quality:
     name: RubyCritic
     runs-on: ubuntu-latest
-    needs: [yamllint, markdown-lint, ruby]
+    needs: lint-unit
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -60,7 +25,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
+          ruby-version: "3.4"
           bundler-cache: true
 
       - name: Run RubyCritic
