@@ -20,7 +20,8 @@ module Kitchen
         # a public +build_<name>+ method, so supporting a new transport is a
         # matter of adding one. +Ssh+ reaches {#build_ssh}, +Winrm+ reaches
         # {#build_winrm}, +Exec+ reaches {#build_exec}, +Dokken+ reaches
-        # {#build_dokken}, and +DockerCli+ reaches {#build_dockercli}.
+        # {#build_dokken}, +Docker+ reaches {#build_docker}, and +DockerCli+
+        # reaches {#build_dockercli}.
         #
         # @param transport [Kitchen::Transport::Base] the configured transport
         # @param state [Hash] instance state merged over transport diagnostics
@@ -66,19 +67,23 @@ module Kitchen
           }
         end
 
-        # Options for kitchen-dockercli, which exposes only a container id, so
-        # no timeout or retry settings are carried over.
+        # kitchen-docker's transport runs commands with `docker exec`, and
+        # leaves the container id in the instance state, so the runner reaches
+        # the same container over Train's Docker backend.
+        #
+        # @param state [Hash] instance state, naming the container
+        # @return [Hash] runner options for the Docker backend
+        def build_docker(state)
+          container_backend_options(state[:container_id])
+        end
+
+        # Options for kitchen-dockercli, which also exposes only a container id,
+        # so no timeout or retry settings are carried over.
         #
         # @param state [Hash] instance state, naming the container
         # @return [Hash] runner options for the Docker backend
         def build_dockercli(state)
-          options = {
-            "backend" => "docker",
-            "logger" => logger,
-            "host" => state[:container_id],
-          }
-          logger.debug("Connect to Container: #{options["host"]}")
-          options
+          container_backend_options(state[:container_id])
         end
 
         private
@@ -95,6 +100,18 @@ module Kitchen
         # @return [String] this verifier's name, for error messages
         def verifier_name
           "cinc_auditor"
+        end
+
+        # Runner options for reaching a container directly by id.
+        #
+        # @param container_id [String] the container to connect to
+        # @return [Hash] runner options for the Docker backend
+        def container_backend_options(container_id)
+          {
+            "backend" => "docker",
+            "logger" => logger,
+            "host" => container_id,
+          }.tap { |options| logger.debug("Connect to Container: #{options["host"]}") }
         end
 
         # The transport's own resolved connection settings.
