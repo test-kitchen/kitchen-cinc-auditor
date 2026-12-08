@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.2](https://github.com/test-kitchen/kitchen-cinc-auditor/compare/kitchen-cinc-auditor/v0.2.1...kitchen-cinc-auditor/v0.2.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* allow Test Kitchen 5 ([#34](https://github.com/test-kitchen/kitchen-cinc-auditor/issues/34)) ([a026be1](https://github.com/test-kitchen/kitchen-cinc-auditor/commit/a026be12a002ebafbd03ad556a83cbc0163c6f07))
+* **deps:** update dependency hashie to v6 ([#31](https://github.com/test-kitchen/kitchen-cinc-auditor/issues/31)) ([87b0c08](https://github.com/test-kitchen/kitchen-cinc-auditor/commit/87b0c0878c98042dc24d80fb528d775e806389e3))
+* drop the unused train runtime dependency ([#23](https://github.com/test-kitchen/kitchen-cinc-auditor/issues/23)) ([9089f81](https://github.com/test-kitchen/kitchen-cinc-auditor/commit/9089f81938d38268fb87f7b7aaace2af61893a07))
+* require test-kitchen 3.0 or newer ([#21](https://github.com/test-kitchen/kitchen-cinc-auditor/issues/21)) ([9af8401](https://github.com/test-kitchen/kitchen-cinc-auditor/commit/9af84011f7259007df09ad59a8a61a29a29fe35b))
+
+
+### Documentation
+
+* complete the YARD tags on every method ([#30](https://github.com/test-kitchen/kitchen-cinc-auditor/issues/30)) ([d857c94](https://github.com/test-kitchen/kitchen-cinc-auditor/commit/d857c946876a034ddb4745f1454c86b270a86d8e))
+
 ## [0.2.1](https://github.com/test-kitchen/kitchen-cinc-auditor/compare/kitchen-cinc-auditor/v0.2.0...kitchen-cinc-auditor/v0.2.1) (2026-08-23)
 
 
