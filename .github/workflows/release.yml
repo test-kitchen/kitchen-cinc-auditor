@@ -58,7 +58,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.0"
           bundler-cache: true
 
       - name: Run ${{ matrix.name }}
@@ -83,7 +83,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.0"
           bundler-cache: true
 
       - name: Publish to RubyGems.org
@@ -91,4 +91,4 @@ jobs:
         uses: actionshub/publish-ruby-gem@dd4c975d7779bfc2600746c15bbcb0e2b021e6c7
         with:
           rubygems_token: ${{ secrets.RUBYGEMS_AUTH_TOKEN }}
-          ruby-version: "3.4"
+          ruby-version: "4.0"

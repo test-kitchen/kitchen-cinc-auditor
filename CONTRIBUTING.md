@@ -19,8 +19,7 @@ cd kitchen-cinc-auditor
 bundle install
 ```
 
-The gem supports Ruby 3.1 or later, and CI runs the unit tests across the whole
-supported range.
+The gem requires Ruby 4.0 or later. CI runs the unit tests on Ruby 4.0.
 
 ## Running the checks
 
@@ -85,7 +84,7 @@ that pull request updates `CHANGELOG.md`, bumps
 `lib/kitchen/verifier/cinc_auditor_version.rb`, creates a GitHub release, and
 publishes the tagged gem.
 
-Publishing uses `actionshub/publish-ruby-gem` with Ruby 3.4. It needs:
+Publishing uses `actionshub/publish-ruby-gem` with Ruby 4.0. It needs:
 
 - a `rubygems` environment with a `RUBYGEMS_AUTH_TOKEN` secret holding a
   RubyGems.org token with push access for `kitchen-cinc-auditor`

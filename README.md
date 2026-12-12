@@ -11,8 +11,11 @@ configuration work unchanged.
 
 ## Requirements
 
-- Ruby 3.1 or later
+- Ruby 4.0 or later on the host running Test Kitchen
 - `cinc-auditor-bin`, published on the CINC RubyGems server
+
+The verifier loads Cinc Auditor in the Test Kitchen process. A standalone
+`cinc-auditor` executable with its own embedded Ruby does not supply that runtime.
 
 ## Installation
 
