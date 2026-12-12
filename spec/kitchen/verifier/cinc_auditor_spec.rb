@@ -3,6 +3,10 @@
 RSpec.describe Kitchen::Verifier::CincAuditor do
   include_context "with a Cinc Auditor verifier"
 
+  it "loads the verifier by its kitchen.yml name" do
+    expect(Kitchen::Verifier.for_plugin("cinc_auditor", {})).to be_a(described_class)
+  end
+
   it "uses Test Kitchen verifier API version 1" do
     expect(verifier.diagnose_plugin[:api_version]).to eq(1)
   end

@@ -30,7 +30,7 @@ module Kitchen
         # @!method suite=(value)
         #   @param value [String, nil] the suite name to template with
         #   @return [String, nil] the value written
-        Request = Struct.new(:transport, :state, :platform, :suite, keyword_init: true)
+        Request = Struct.new(:transport, :state, :platform, :suite)
 
         # @param instance [Kitchen::Instance] the instance under test
         # @param config [Hash] the verifier configuration

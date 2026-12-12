@@ -13,6 +13,8 @@ permissions:
 jobs:
   lint-unit:
     uses: test-kitchen/.github/.github/workflows/lint-unit.yml@main
+    with:
+      ruby_versions: '["4.0"]'
 
   quality:
     name: RubyCritic
@@ -25,7 +27,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.0"
           bundler-cache: true
 
       - name: Run RubyCritic
